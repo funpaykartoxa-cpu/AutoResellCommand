@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AutoResellCommand — галерея</title>
+<style>
+  :root{
+    --bg:#0d1014;
+    --panel:#151a21;
+    --panel-2:#11161c;
+    --line:rgba(255,255,255,.09);
+    --text:#e9eef4;
+    --muted:#96a4b4;
+    --accent:#6ee7a0;
+    --accent-strong:#3ecf7d;
+    --accent-soft:rgba(110,231,160,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#05070a}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .slide{
+    position:relative;
+    width:1280px;height:720px;
+    overflow:hidden;
+    padding:64px 72px 56px;
+    background:var(--bg);
+    display:flex;flex-direction:column;
+    margin:24px auto;
+    border-radius:2px;
+  }
+  .slide::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(120% 90% at 70% 0%,#000 20%,transparent 78%);
+    -webkit-mask-image:radial-gradient(120% 90% at 70% 0%,#000 20%,transparent 78%);
+    pointer-events:none;
+  }
+  .glow{
+    position:absolute;pointer-events:none;
+    width:760px;height:760px;border-radius:50%;
+    background:radial-gradient(circle,rgba(62,207,125,.22) 0%,rgba(62,207,125,.06) 44%,transparent 68%);
+    filter:blur(6px);
+  }
+  .kicker{
+    font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+    font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);display:flex;align-items:center;gap:12px;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:var(--accent);opacity:.7}
+  .mono{font-family:"Cascadia Code",Consolas,"Courier New",monospace}
+
+  /* ---------- slide 1 ---------- */
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:52px}
+  .mark{
+    width:46px;height:46px;border-radius:12px;
+    background:linear-gradient(160deg,#7cf0ad,#2fbe72);
+    color:#08130d;font-family:"Cascadia Code",Consolas,monospace;
+    font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(62,207,125,.25);
+  }
+  .brand-name{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#c7d3df;font-weight:600}
+  h1{font-size:82px;line-height:.96;letter-spacing:-.04em;font-weight:750}
+  h1 .thin{color:#8b99a8;font-weight:650}
+  .lead{margin-top:24px;font-size:22px;line-height:1.5;color:#a9b6c5;max-width:760px}
+  .lead b{color:#e9eef4;font-weight:600}
+  .stats{display:flex;gap:14px;margin-top:44px}
+  .stat{
+    flex:0 0 auto;padding:16px 22px 18px;border:1px solid var(--line);
+    background:rgba(255,255,255,.035);border-radius:14px;min-width:168px;
+  }
+  .stat .v{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--accent)}
+  .stat .l{margin-top:6px;font-size:13px;color:var(--muted)}
+  .foot{
+    margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+    padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);
+  }
+  .versions{display:flex;gap:8px}
+  .ver{
+    font-family:"Cascadia Code",Consolas,monospace;font-size:13px;
+    padding:6px 11px;border:1px solid var(--line);border-radius:7px;color:#cdd9e5;
+    background:rgba(255,255,255,.03);
+  }
+  .ver.green{border-color:rgba(110,231,160,.35);color:var(--accent);background:var(--accent-soft)}
+
+  /* ---------- generic title ---------- */
+  .head{margin-bottom:36px}
+  .head h2{font-size:44px;line-height:1.05;letter-spacing:-.03em;margin-top:14px;font-weight:720}
+  .head p{margin-top:12px;font-size:17px;color:var(--muted);max-width:760px;line-height:1.5}
+
+  /* ---------- slide 2 timeline ---------- */
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+  .timeline::before{
+    content:"";position:absolute;left:8%;right:8%;top:64px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(110,231,160,.45),rgba(110,231,160,.45),transparent);
+  }
+  .step{
+    position:relative;padding:26px 24px 28px;border:1px solid var(--line);
+    border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+    min-height:250px;display:flex;flex-direction:column;
+  }
+  .step .num{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-family:"Cascadia Code",Consolas,monospace;font-size:15px;font-weight:700;color:#08130d;
+    background:linear-gradient(160deg,#7cf0ad,#2fbe72);margin-bottom:26px;
+    box-shadow:0 8px 24px rgba(62,207,125,.2);
+  }
+  .step h3{font-size:20px;font-weight:650;letter-spacing:-.01em}
+  .step p{margin-top:10px;font-size:15px;line-height:1.55;color:var(--muted)}
+  .step .code{
+    margin-top:auto;font-family:"Cascadia Code",Consolas,monospace;font-size:13px;
+    color:#b9c8d8;background:rgba(0,0,0,.35);border:1px solid var(--line);
+    border-radius:8px;padding:9px 12px;
+  }
+  .step .code b{color:var(--accent);font-weight:600}
+  .note{
+    margin-top:22px;display:flex;gap:12px;align-items:flex-start;
+    padding:16px 18px;border:1px solid var(--line);border-radius:12px;
+    background:rgba(255,255,255,.025);font-size:14.5px;color:#adbac8;line-height:1.5;
+  }
+  .slidefoot{
+    margin-top:auto;padding-top:18px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:13.5px;color:var(--muted);
+  }
+  .slidefoot .who{display:flex;align-items:center;gap:9px}
+  .slidefoot .who i{
+    width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;
+  }
+  body.shot{width:1280px;height:720px;overflow:hidden;background:var(--bg);margin:0}
+  body.shot .slide{display:flex;margin:0;border-radius:0}
+  body.shot .icon{margin:0}
+  .note .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:6px}
+
+  /* ---------- slide 3 chat ---------- */
+  .two{display:grid;grid-template-columns:1.18fr .82fr;gap:24px;align-items:start;flex:1}
+  .chat{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0d11;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .chat-head{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;
+    background:#12171e;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);
+  }
+  .chat-head .dots{display:flex;gap:5px;margin-right:6px}
+  .chat-head .dots i{width:8px;height:8px;border-radius:50%;background:#2a323c;display:block}
+  .chat-head .title{margin-left:auto;font-family:"Cascadia Code",Consolas,monospace;font-size:12px;color:#728090}
+  .chat-body{padding:18px 18px 22px;font-family:"Cascadia Code",Consolas,monospace;font-size:15px;line-height:1.9}
+  .line{display:flex;gap:14px;align-items:baseline}
+  .line .t{color:#5d6b7a;font-size:12.5px;flex:0 0 62px}
+  .line .arrow{color:#3ecf7d}
+  .line .cmd{color:#cfe4d8}
+  .line .sys{color:#8ea0b2}
+  .divider{height:1px;background:var(--line);margin:14px 0}
+  .sidecard{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.03)}
+  .sidecard h3{font-size:18px;font-weight:650;margin-bottom:14px}
+  .sidecard ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .sidecard li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:#aab8c6}
+  .sidecard li b{color:#e6eef6;font-weight:600}
+  .tick{flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:var(--accent-soft);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:1px}
+
+  /* ---------- slide 4 install ---------- */
+  .install{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;flex:1}
+  .steps{display:flex;flex-direction:column;gap:14px}
+  .srow{display:flex;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.028)}
+  .srow .n{font-family:"Cascadia Code",Consolas,monospace;font-size:13px;color:var(--accent);padding-top:2px;flex:0 0 26px}
+  .srow h4{font-size:16px;font-weight:650}
+  .srow p{margin-top:5px;font-size:14px;line-height:1.5;color:var(--muted)}
+  .req{border:1px solid var(--line);border-radius:16px;padding:24px;background:rgba(255,255,255,.03)}
+  .req h3{font-size:18px;font-weight:650;margin-bottom:16px}
+  .req-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:14.5px}
+  .req-row:last-of-type{border-bottom:0}
+  .req-row .k{color:var(--muted)}
+  .req-row .v{color:#dfe8f2;font-weight:600;text-align:right}
+  .warn{
+    margin-top:18px;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,196,87,.28);
+    background:rgba(255,196,87,.08);color:#e8cf9d;font-size:13px;line-height:1.5;
+  }
+
+  /* ---------- icon ---------- */
+  .icon{
+    width:512px;height:512px;margin:24px auto;position:relative;overflow:hidden;
+    background:radial-gradient(120% 120% at 20% 0%,#17301f 0%,#0b0e12 62%);
+    display:flex;align-items:center;justify-content:center;border-radius:2px;
+  }
+  .icon::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(80% 80% at 50% 40%,#000,transparent 85%);
+    -webkit-mask-image:radial-gradient(80% 80% at 50% 40%,#000,transparent 85%);
+  }
+  .icon-inner{position:relative;text-align:center}
+  .icon-tile{
+    width:196px;height:196px;border-radius:44px;margin:0 auto 30px;
+    background:linear-gradient(155deg,#8df5b8 0%,#3ecf7d 46%,#1e8f52 100%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 30px 70px rgba(46,190,110,.35), inset 0 2px 0 rgba(255,255,255,.4);
+  }
+  .icon-tile span{
+    font-family:"Cascadia Code",Consolas,monospace;font-size:74px;font-weight:700;
+    color:#07130c;letter-spacing:-.06em;
+  }
+  .icon-caption{font-family:"Cascadia Code",Consolas,monospace;font-size:16px;letter-spacing:.28em;color:#8fa2b3;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide" id="s1">
+  <div class="glow" style="top:-380px;right:-220px"></div>
+
+  <div class="brand">
+    <div class="mark">AR</div>
+    <div class="brand-name">Fabric · client-side</div>
+  </div>
+
+  <div class="kicker">AutoResellCommand</div>
+  <h1 style="margin-top:18px">/ah resell<br><span class="thin">каждые 70 секунд</span></h1>
+  <p class="lead">Клиентский мод, который сам отправляет команду <b>/ah resell</b> в чат. Зашёл в мир — мод подождал 5 секунд, отправил команду и повторяет её каждые 70 секунд, пока вы в игре.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">70 c</div><div class="l">интервал повтора</div></div>
+    <div class="stat"><div class="v">5 c</div><div class="l">до первой отправки</div></div>
+    <div class="stat"><div class="v">0</div><div class="l">команд вручную</div></div>
+  </div>
+
+  <div class="foot">
+    <span>Требуется Fabric Loader и Fabric API</span>
+    <div class="versions">
+      <span class="ver green">26.3</span>
+      <span class="ver">1.21.11</span>
+      <span class="ver">1.21.4</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. HOW IT WORKS -->
+<section class="slide" id="s2">
+  <div class="glow" style="top:-420px;left:-260px;background:radial-gradient(circle,rgba(62,207,125,.16) 0%,transparent 68%)"></div>
+
+  <div class="head">
+    <div class="kicker">Как это работает</div>
+    <h2>Один таймер. Одна команда. Без участия игрока.</h2>
+    <p>Мод живёт на клиенте и ничего не меняет на сервере: он просто отправляет обычную команду от вашего имени, как если бы вы ввели её в чат.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>Вход в мир</h3>
+      <p>Таймер запускается, когда персонаж появляется в мире. В меню и на экране загрузки мод молчит.</p>
+      <div class="code">player != null → <b>start</b></div>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>Первая отправка</h3>
+      <p>Через 5 секунд после входа команда уходит в чат — сервер успевает прогрузить инвентарь и аукцион.</p>
+      <div class="code">→ <b>/ah resell</b></div>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>Повтор</h3>
+      <p>Дальше команда отправляется каждые 70 секунд. Вышли из мира — таймер сбрасывается и ждёт следующего входа.</p>
+      <div class="code">every <b>1400</b> ticks</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="dot"></span>
+    <span>Интервал 70 секунд — это 1&nbsp;400 игровых тиков. Значение зашито в мод: отдельных настроек и конфига нет, чтобы ничего не пришлось настраивать.</span>
+  </div>
+
+  <div class="slidefoot">
+    <span class="who"><i></i>AutoResellCommand · работает, пока вы в мире</span>
+    <span class="mono">/ah resell → 0:05 · 1:15 · 2:25 · 3:35</span>
+  </div>
+</section>
+
+<!-- 3. CHAT -->
+<section class="slide" id="s3">
+  <div class="glow" style="bottom:-520px;right:-200px;background:radial-gradient(circle,rgba(62,207,125,.14) 0%,transparent 70%)"></div>
+
+  <div class="head">
+    <div class="kicker">Что видно в игре</div>
+    <h2>Команда уходит сама — чат остаётся чистым</h2>
+    <p>Мод не пишет ничего лишнего: только отправляет <span class="mono" style="color:var(--accent)">/ah resell</span>. Ответы на команду показывает сервер.</p>
+  </div>
+
+  <div class="two">
+    <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="chat">
+      <div class="chat-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        Minecraft · чат
+        <span class="title">лог отправки</span>
+      </div>
+      <div class="chat-body">
+        <div class="line"><span class="t">16:42:05</span><span class="sys">вошли в мир</span></div>
+        <div class="line"><span class="t">16:42:10</span><span class="arrow">→</span><span class="cmd">/ah resell</span></div>
+        <div class="line"><span class="t">16:43:20</span><span class="arrow">→</span><span class="cmd">/ah resell</span></div>
+        <div class="line"><span class="t">16:44:30</span><span class="arrow">→</span><span class="cmd">/ah resell</span></div>
+        <div class="line"><span class="t">16:45:40</span><span class="arrow">→</span><span class="cmd">/ah resell</span></div>
+        <div class="divider"></div>
+        <div class="line"><span class="t">&nbsp;</span><span class="sys">интервал между отправками — 70 секунд</span></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:0">
+      <span class="dot" style="background:#e8b75a"></span>
+      <span>Нужен сервер с командой <b style="color:#e9eef4">/ah resell</b> (аукцион AuctionHouse). На других серверах она просто вернёт ошибку.</span>
+    </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="sidecard">
+        <h3>Зачем это нужно</h3>
+        <ul>
+          <li><span class="tick">✓</span><span><b>Лоты не истекают</b> — регулярный resell продлевает размещение на аукционе.</span></li>
+          <li><span class="tick">✓</span><span><b>Не нужно помнить</b> — команда отправляется сама, даже пока вы строите или копаете.</span></li>
+          <li><span class="tick">✓</span><span><b>Ничего не настраивается</b> — поставил мод и играешь.</span></li>
+        </ul>
+      </div>
+      <div class="sidecard">
+        <h3>Чего мод не делает</h3>
+        <ul>
+          <li><span class="tick">–</span><span>Не открывает аукцион и не выбирает лоты.</span></li>
+          <li><span class="tick">–</span><span>Не читает инвентарь и чат, не шлёт данные наружу.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slidefoot">
+    <span class="who"><i></i>AutoResellCommand · интервал 70 секунд</span>
+    <span class="mono">client-side · без конфига</span>
+  </div>
+</section>
+
+<!-- 4. INSTALL -->
+<section class="slide" id="s4">
+  <div class="glow" style="top:-460px;left:38%;background:radial-gradient(circle,rgba(62,207,125,.13) 0%,transparent 70%)"></div>
+
+  <div class="head">
+    <div class="kicker">Установка</div>
+    <h2>Четыре шага — и мод работает</h2>
+    <p>Мод клиентский: на сервер его ставить не нужно, остальным игрокам он не мешает.</p>
+  </div>
+
+  <div class="install">
+    <div class="steps">
+      <div class="srow"><div class="n">01</div><div><h4>Установите Fabric Loader</h4><p>Для своей версии игры: 1.21.4, 1.21.11 или 26.3.</p></div></div>
+      <div class="srow"><div class="n">02</div><div><h4>Добавьте Fabric API</h4><p>Положите Fabric API в папку <span class="mono">mods</span> — без него мод не загрузится.</p></div></div>
+      <div class="srow"><div class="n">03</div><div><h4>Положите мод в mods</h4><p>Скачайте jar под свою версию и закиньте в <span class="mono">.minecraft/mods</span>.</p></div></div>
+      <div class="srow"><div class="n">04</div><div><h4>Запустите игру</h4><p>Зайдите на сервер с аукционом — команда начнёт отправляться автоматически.</p></div></div>
+    </div>
+
+    <div>
+      <div class="req">
+        <h3>Требования</h3>
+        <div class="req-row"><span class="k">Загрузчик</span><span class="v">Fabric Loader 0.16+</span></div>
+        <div class="req-row"><span class="k">Fabric API</span><span class="v">обязательно</span></div>
+        <div class="req-row"><span class="k">Java</span><span class="v">21+ · 25 для 26.3</span></div>
+        <div class="req-row"><span class="k">Сторона</span><span class="v">только клиент</span></div>
+        <div class="req-row"><span class="k">Настройки</span><span class="v">нет, всё зашито</span></div>
+        <div class="warn">Автоматическая отправка команд может нарушать правила отдельных серверов. Перед использованием уточните правила своего сервера — ответственность за применение лежит на вас.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slidefoot">
+    <span class="who"><i></i>AutoResellCommand · Fabric</span>
+    <span class="mono">1.21.4 · 1.21.11 · 26.3</span>
+  </div>
+</section>
+
+<script>
+  // ?slide=N — показать только один слайд (используется для рендера PNG)
+  const params = new URLSearchParams(location.search);
+  if (params.has("slide")) {
+    const index = Number(params.get("slide"));
+    document.body.classList.add("shot");
+    document.querySelectorAll(".slide, .icon").forEach((el, i) => {
+      el.style.display = i === index ? "flex" : "none";
+      el.style.margin = "0";
+    });
+  }
+</script>
+
+<!-- 5. ICON -->
+<section class="icon" id="icon">
+  <div class="icon-inner">
+    <div class="icon-tile"><span>AR</span></div>
+    <div class="icon-caption">AutoResell</div>
+  </div>
+</section>
+
+</body>
+</html>

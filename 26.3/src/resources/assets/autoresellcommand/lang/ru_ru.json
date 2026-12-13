@@ -1,0 +1,6 @@
+{
+  "category.autoresellcommand": "AutoResellCommand",
+  "key.autoresellcommand.toggle": "Включить/выключить AutoResellCommand",
+  "message.autoresellcommand.enabled": "AutoResellCommand включён",
+  "message.autoresellcommand.disabled": "AutoResellCommand выключен"
+}

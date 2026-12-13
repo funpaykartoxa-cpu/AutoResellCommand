@@ -30,11 +30,21 @@
 
 | Версия игры | Файл |
 |---|---|
-| 1.21.4 | `1.21.4/build/libs/autoresellcommand-1.0.1.jar` |
-| 1.21.11 | `1.21.11/build/libs/autoresellcommand-1.0.1.jar` |
-| 26.3 | `26.3/build/libs/autoresellcommand-1.0.1.jar` |
+| 1.21.4 | `1.21.4/build/libs/autoresellcommand-1.0.2.jar` |
+| 1.21.11 | `1.21.11/build/libs/autoresellcommand-1.0.2.jar` |
+| 26.3 | `26.3/build/libs/autoresellcommand-1.0.2.jar` |
 
-Версия файла: `1.0.1`, тип релиза: Release.
+Версия файла: `1.0.2`, тип релиза: Release.
+
+## Версии на Modrinth
+
+| Minecraft | Version ID |
+|---|---|
+| 1.21.4 | `Syxa9D69` |
+| 1.21.11 | `uCHeKlpU` |
+| 26.3 | `bg6kWLBf` |
+
+Changelog: `modrinth/changelog-1.0.2.md`. Версии 1.0.1 удалены.
 
 ## Описание
 
