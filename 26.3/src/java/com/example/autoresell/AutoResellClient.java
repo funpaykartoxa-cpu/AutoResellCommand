@@ -14,6 +14,7 @@ public final class AutoResellClient implements ClientModInitializer {
 	private static final int FIRST_DELAY_TICKS = 5 * 20;
 
 	private int ticks;
+	private boolean firstSendPending = true;
 
 	@Override
 	public void onInitializeClient() {
@@ -22,16 +23,24 @@ public final class AutoResellClient implements ClientModInitializer {
 
 	private void onEndTick(Minecraft minecraft) {
 		if (minecraft.player == null || minecraft.level == null || minecraft.getConnection() == null) {
-			ticks = 0;
+			reset();
 			return;
 		}
 
 		ticks++;
-		int delay = ticks == FIRST_DELAY_TICKS && ticks < INTERVAL_TICKS ? FIRST_DELAY_TICKS : INTERVAL_TICKS;
 
-		if (ticks >= delay) {
-			ticks = 0;
-			minecraft.player.connection.sendCommand(COMMAND);
+		int delay = firstSendPending ? FIRST_DELAY_TICKS : INTERVAL_TICKS;
+		if (ticks < delay) {
+			return;
 		}
+
+		ticks = 0;
+		firstSendPending = false;
+		minecraft.player.connection.sendCommand(COMMAND);
+	}
+
+	private void reset() {
+		ticks = 0;
+		firstSendPending = true;
 	}
 }

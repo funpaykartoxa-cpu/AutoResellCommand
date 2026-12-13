@@ -30,11 +30,11 @@
 
 | Версия игры | Файл |
 |---|---|
-| 1.21.4 | `1.21.4/build/libs/autoresellcommand-1.0.0.jar` |
-| 1.21.11 | `1.21.11/build/libs/autoresellcommand-1.0.0.jar` |
-| 26.3 | `26.3/build/libs/autoresellcommand-1.0.0.jar` |
+| 1.21.4 | `1.21.4/build/libs/autoresellcommand-1.0.1.jar` |
+| 1.21.11 | `1.21.11/build/libs/autoresellcommand-1.0.1.jar` |
+| 26.3 | `26.3/build/libs/autoresellcommand-1.0.1.jar` |
 
-Версия файла: `1.0.0`, тип релиза: Release.
+Версия файла: `1.0.1`, тип релиза: Release.
 
 ## Описание
 

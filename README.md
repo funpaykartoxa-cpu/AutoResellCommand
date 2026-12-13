@@ -27,7 +27,7 @@
 ./gradlew build
 ```
 
-Готовый jar появится в `build/libs/autoresellcommand-1.0.0.jar`.
+Готовый jar появится в `build/libs/autoresellcommand-1.0.1.jar`.
 
 Требования: JDK 25 (Loom 1.20.2 требует Java 25), Gradle 9.9.0 (через wrapper).
 
