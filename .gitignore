@@ -1,9 +1,10 @@
-# Отключить артефакты сборки
+# Артефакты сборки
 build/
 .gradle/
 run/
 out/
 *.log
+build-log.txt
 
 # IDE
 .idea/
@@ -16,4 +17,3 @@ out/
 # ОС
 Thumbs.db
 .DS_Store
-
