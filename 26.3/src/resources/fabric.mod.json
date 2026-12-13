@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "autoresellcommand",
+  "version": "${version}",
+  "name": "AutoResellCommand",
+  "description": "Пишет в чат /ah resell каждые 70 секунд.",
+  "authors": [
+    "Vexor"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.autoresell.AutoResellClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,18 @@
+# Отключить артефакты сборки
+build/
+.gradle/
+run/
+out/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# ОС
+Thumbs.db
+.DS_Store
